@@ -5,15 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="theme-color" content="#28354A">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="épice WMS">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>épice WMS</title>
 </head>
 <body style="margin:0;background:#1B1915;color:#F6F1E7;font-family:sans-serif">
 <p id="c" style="padding:24px">Carregando o épice WMS…</p>
 <script>
 var U = 'https://script.google.com/macros/s/AKfycbzoT9OPsCLs9avbcTr9ZrHrRz_7kwSu-IPTQqXsEKX55K29Z-ddc71dw-FltUFG_8zp/exec';
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+var CAB = '<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="épice WMS">';
 fetch(U + '?ui=1', { cache: 'no-store' })
   .then(function (r) { return r.text(); })
-  .then(function (h) { document.open(); document.write(h); document.close(); })
+  .then(function (h) { h = h.replace(/<head>/i, '<head>' + CAB); document.open(); document.write(h); document.close(); })
   .catch(function () { document.getElementById('c').textContent = 'Sem conexão. Verifique a internet e recarregue a página.'; });
 </script>
 </body>
